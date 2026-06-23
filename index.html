@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Library</title>
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+        }
+        .main-body{
+            height: 100vh;
+            width: 100%;
+        }
+        .nav{
+            height: 60px;
+            width: 100%;
+            background-color: #0f1f3d;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo{
+            display: flex;
+            color: white;
+            margin-left: 20px;
+        }
+        #logoh2{
+            color: #f59e0b;
+        }
+        .menu ul{
+            display: flex;
+            flex-direction: row;
+            gap: 35px;
+            color: #73809d;
+            margin-right: 20px;
+        }
+        .menu ul{
+            list-style: none;
+        }
+        .search-bg{
+            height: 140px;
+            width: 100%;
+            background-color: #1a3260;
+        }
+        .srh-ctn{
+            display: flex;
+            font-size: 18px;
+            justify-content: center;
+            gap: 5px;
+            color: white;
+        }
+        .srh-ctn h2{
+            margin: 10px 0px;
+        }
+        #srh-h2{
+            color: #f59e0b;
+        }
+        .search{
+            height: 40px;
+            width: 450px;
+            background-color: white;
+            margin-left: 34%;
+            border-radius: 10px;
+        }
+        #input{
+            border: none;
+            border-radius: 10px;
+            padding: 12px 100px;
+        }
+        .srh-btn{
+            background-color: #f59e0b;
+            padding: 10px 19px;
+            border: none;
+            border-top-right-radius: 10px;
+            border-bottom-right-radius: 10px;
+             color: #73809d;
+        }
+        .container{
+            height: 700px;
+            width: 100%;
+            background-color: #dee5f8;
+        }
+        .ctn-btns{
+            margin-left: 15px;
+            display: flex;
+            gap: 10px;
+        }
+        .ctn-btns button{
+             color: #73809d;
+             border-radius: 20px;
+             padding: 5px 15px;
+             margin-top: 10px;
+        }
+        #GENRE{
+            border: none;
+        }
+        .ctn1{
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            margin: 0px 30px;
+            color: #394152;
+        }
+        .ctn1 p{
+            font-size: 13px;
+            color: #73809d;
+        }
+        .featured-box{
+            height: 230px;
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+        }
+        .featuredb1{
+            height: 230px;
+            width: 215px;
+            margin-left: 20px;
+            border-radius: 10px;
+        }
+        .featuredb2{
+            height: 230px;
+            width: 215px;
+            background-color: rgb(159, 166, 166);
+            border-radius: 10px;
+        }
+        .featuredb3{
+            height: 230px;
+            width: 215px;
+            background-color: aqua;
+            border-radius: 10px;
+        }
+        .featuredb4{
+            height: 230px;
+            width: 215px;
+            background-color: rgb(190, 197, 197);
+            border-radius: 10px;
+        }
+        .featuredb5{
+            height: 230px;
+            width: 215px;
+            background-color: aqua;
+            border-radius: 10px;
+        }
+        .featuredb6{
+            height: 230px;
+            width: 215px;
+            background-color: rgb(176, 186, 186);
+            border-radius: 10px;
+            margin-right: 20px;
+        }
+
+        .featuredb1-bg{
+            height: 50%;
+            width: 100%;
+            background-color: rgb(68, 106, 193);
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        .featuredb1-bg button{
+            margin: 10px 10px;
+            border-radius: 10px;
+            background-color: red;
+        }
+        .featuredb1-bg p{
+            margin-left: 10px;
+            color: white;
+        }
+        .featuredb1-ctn{
+            height: 50%;
+            width: 100%;
+            background-color: white;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+        .p1{
+            margin: 0px;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+        .p2{
+            margin: 0px;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-left: 10px;
+            color: #73809d;
+        }
+        .p3{
+            margin: 0px;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-left: 10px;
+            color: #ce8507;
+        }
+        .featuredb1-btn1{
+            margin-top: 12px;
+            margin-left: 10px;
+            border-radius: 10px;
+            color: #16397a;
+            background-color: #c0cce2;
+        }
+        .featuredb1-btn2{
+            margin-top: 12px;
+            margin-left: 20px;
+            border-radius: 10px;
+            color: white;
+            background-color: black;
+        }
+
+        .featuredb2-bg{
+            height: 50%;
+            width: 100%;
+            background-color: rgb(83, 201, 95);
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        .featuredb2-bg button{
+            margin: 10px 10px;
+            border-radius: 10px;
+            background-color: rgb(141, 223, 75);
+        }
+        .featuredb2-bg p{
+            margin-left: 10px;
+            color: white;
+        }
+        .featuredb2-ctn{
+            height: 50%;
+            width: 100%;
+            background-color: white;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+        .p1{
+            margin: 0px;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+        .p2{
+            margin: 0px;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-left: 10px;
+            color: #73809d;
+        }
+        .p3{
+            margin: 0px;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-left: 10px;
+            color: #ce8507;
+        }
+        .featuredb2-btn1{
+            margin-top: 12px;
+            margin-left: 10px;
+            border-radius: 10px;
+            color: #16397a;
+            background-color: #c0cce2;
+        }
+        .featuredb2-btn2{
+            margin-top: 12px;
+            margin-left: 20px;
+            border-radius: 10px;
+            color: white;
+            background-color: black;
+        }
+        
+        .featuredb3-bg{
+            height: 50%;
+            width: 100%;
+            background-color: rgb(214, 33, 33);
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        .featuredb3-bg button{
+            margin: 10px 10px;
+            border-radius: 10px;
+            background-color: rgb(255, 183, 0);
+        }
+        .featuredb3-bg p{
+            margin-left: 10px;
+            color: white;
+        }
+        .featuredb3-ctn{
+            height: 50%;
+            width: 100%;
+            background-color: white;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+        .p1{
+            margin: 0px;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+        .p2{
+            margin: 0px;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-left: 10px;
+            color: #73809d;
+        }
+        .p3{
+            margin: 0px;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-left: 10px;
+            color: #ce8507;
+        }
+        .featuredb3-btn1{
+            margin-top: 12px;
+            margin-left: 10px;
+            border-radius: 10px;
+            color: #16397a;
+            background-color: #c0cce2;
+        }
+        .featuredb3-btn2{
+            margin-top: 12px;
+            margin-left: 20px;
+            border-radius: 10px;
+            color: white;
+            background-color: black;
+        }
+
+        .featuredb4-bg{
+            height: 50%;
+            width: 100%;
+            background-color: rgb(58, 36, 157);
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        .featuredb4-bg button{
+            margin: 10px 10px;
+            border-radius: 10px;
+            background-color: red;
+        }
+        .featuredb4-bg p{
+            margin-left: 10px;
+            color: white;
+        }
+        .featuredb4-ctn{
+            height: 50%;
+            width: 100%;
+            background-color: white;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+        .p1{
+            margin: 0px;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+        .p2{
+            margin: 0px;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-left: 10px;
+            color: #73809d;
+        }
+        .p3{
+            margin: 0px;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-left: 10px;
+            color: #ce8507;
+        }
+        .featuredb4-btn1{
+            margin-top: 12px;
+            margin-left: 10px;
+            border-radius: 10px;
+            color: #16397a;
+            background-color: #c0cce2;
+        }
+        .featuredb4-btn2{
+            margin-top: 12px;
+            margin-left: 20px;
+            border-radius: 10px;
+            color: white;
+            background-color: black;
+        }
+
+        .featuredb5-bg{
+            height: 50%;
+            width: 100%;
+            background-color: rgb(8, 93, 77);
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        .featuredb5-bg button{
+            margin: 10px 10px;
+            border-radius: 10px;
+            background-color: rgb(98, 243, 153);
+        }
+        .featuredb5-bg p{
+            margin-left: 10px;
+            color: white;
+        }
+        .featuredb5-ctn{
+            height: 50%;
+            width: 100%;
+            background-color: white;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+        .p1{
+            margin: 0px;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+        .p2{
+            margin: 0px;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-left: 10px;
+            color: #73809d;
+        }
+        .p3{
+            margin: 0px;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-left: 10px;
+            color: #ce8507;
+        }
+        .featuredb5-btn1{
+            margin-top: 12px;
+            margin-left: 10px;
+            border-radius: 10px;
+            color: #16397a;
+            background-color: #c0cce2;
+        }
+        .featuredb5-btn2{
+            margin-top: 12px;
+            margin-left: 20px;
+            border-radius: 10px;
+            color: white;
+            background-color: black;
+        }
+
+        .featuredb6-bg{
+            height: 50%;
+            width: 100%;
+            background-color: rgb(90, 52, 52);
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        .featuredb6-bg button{
+            margin: 10px 10px;
+            border-radius: 10px;
+            background-color: rgb(255, 174, 0);
+        }
+        .featuredb6-bg p{
+            margin-left: 10px;
+            color: white;
+        }
+        .featuredb6-ctn{
+            height: 50%;
+            width: 100%;
+            background-color: white;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+        .p1{
+            margin: 0px;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+        .p2{
+            margin: 0px;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-left: 10px;
+            color: #73809d;
+        }
+        .p3{
+            margin: 0px;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-left: 10px;
+            color: #ce8507;
+        }
+        .featuredb6-btn1{
+            margin-top: 12px;
+            margin-left: 10px;
+            border-radius: 10px;
+            color: #16397a;
+            background-color: #c0cce2;
+        }
+        .featuredb6-btn2{
+            margin-top: 12px;
+            margin-left: 20px;
+            border-radius: 10px;
+            color: white;
+            background-color: black;
+        }
+        hr{
+            margin-top: 20px;
+            margin-left: 25px;
+            margin-right: 25px;
+        }
+
+        .new-box{
+            height: 230px;
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+        }
+        .newb1{
+            height: 230px;
+            width: 215px;
+            margin-left: 20px;
+            border-radius: 10px;
+        }
+        .newb2{
+            height: 230px;
+            width: 215px;
+            background-color: rgb(159, 166, 166);
+            border-radius: 10px;
+        }
+        .newb3{
+            height: 230px;
+            width: 215px;
+            background-color: aqua;
+            border-radius: 10px;
+        }
+        .newb4{
+            height: 230px;
+            width: 215px;
+            background-color: rgb(190, 197, 197);
+            border-radius: 10px;
+        }
+        .newb5{
+            height: 230px;
+            width: 215px;
+            background-color: aqua;
+            border-radius: 10px;
+        }
+        .newb6{
+            height: 230px;
+            width: 215px;
+            background-color: rgb(176, 186, 186);
+            border-radius: 10px;
+            margin-right: 20px;
+        }
+
+        .newb1-bg{
+            height: 50%;
+            width: 100%;
+            background-color: rgb(114, 48, 220);
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        .newb1-bg button{
+            margin: 10px 10px;
+            border-radius: 10px;
+            background-color: red;
+        }
+        .newb1-bg p{
+            margin-left: 10px;
+            color: white;
+        }
+        .newb1-ctn{
+            height: 50%;
+            width: 100%;
+            background-color: white;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+        .p1{
+            margin: 0px;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+        .p2{
+            margin: 0px;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-left: 10px;
+            color: #73809d;
+        }
+        .p3{
+            margin: 0px;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-left: 10px;
+            color: #ce8507;
+        }
+        .newb1-btn1{
+            margin-top: 12px;
+            margin-left: 10px;
+            border-radius: 10px;
+            color: #16397a;
+            background-color: #c0cce2;
+        }
+        .newb1-btn2{
+            margin-top: 12px;
+            margin-left: 20px;
+            border-radius: 10px;
+            color: white;
+            background-color: black;
+        }
+
+        .newb2-bg{
+            height: 50%;
+            width: 100%;
+            background-color: rgb(34, 87, 40);
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        .newb2-bg button{
+            margin: 10px 10px;
+            border-radius: 10px;
+            background-color: rgb(141, 223, 75);
+        }
+        .newb2-bg p{
+            margin-left: 10px;
+            color: white;
+        }
+        .newb2-ctn{
+            height: 50%;
+            width: 100%;
+            background-color: white;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+        .p1{
+            margin: 0px;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+        .p2{
+            margin: 0px;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-left: 10px;
+            color: #73809d;
+        }
+        .p3{
+            margin: 0px;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-left: 10px;
+            color: #ce8507;
+        }
+        .newb2-btn1{
+            margin-top: 12px;
+            margin-left: 10px;
+            border-radius: 10px;
+            color: #16397a;
+            background-color: #c0cce2;
+        }
+        .newb2-btn2{
+            margin-top: 12px;
+            margin-left: 20px;
+            border-radius: 10px;
+            color: white;
+            background-color: black;
+        }
+        
+        .newb3-bg{
+            height: 50%;
+            width: 100%;
+            background-color: rgb(214, 66, 33);
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        .newb3-bg button{
+            margin: 10px 10px;
+            border-radius: 10px;
+            background-color: rgb(255, 183, 0);
+        }
+        .newb3-bg p{
+            margin-left: 10px;
+            color: white;
+        }
+        .newb3-ctn{
+            height: 50%;
+            width: 100%;
+            background-color: white;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+        .p1{
+            margin: 0px;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+        .p2{
+            margin: 0px;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-left: 10px;
+            color: #73809d;
+        }
+        .p3{
+            margin: 0px;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-left: 10px;
+            color: #ce8507;
+        }
+        .newb3-btn1{
+            margin-top: 12px;
+            margin-left: 10px;
+            border-radius: 10px;
+            color: #16397a;
+            background-color: #c0cce2;
+        }
+        .newb3-btn2{
+            margin-top: 12px;
+            margin-left: 20px;
+            border-radius: 10px;
+            color: white;
+            background-color: black;
+        }
+
+        .newb4-bg{
+            height: 50%;
+            width: 100%;
+            background-color: rgb(38, 36, 157);
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        .newb4-bg button{
+            margin: 10px 10px;
+            border-radius: 10px;
+            background-color: red;
+        }
+        .newb4-bg p{
+            margin-left: 10px;
+            color: white;
+        }
+        .newb4-ctn{
+            height: 50%;
+            width: 100%;
+            background-color: white;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+        .p1{
+            margin: 0px;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+        .p2{
+            margin: 0px;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-left: 10px;
+            color: #73809d;
+        }
+        .p3{
+            margin: 0px;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-left: 10px;
+            color: #ce8507;
+        }
+        .newb4-btn1{
+            margin-top: 12px;
+            margin-left: 10px;
+            border-radius: 10px;
+            color: #16397a;
+            background-color: #c0cce2;
+        }
+        .newb4-btn2{
+            margin-top: 12px;
+            margin-left: 20px;
+            border-radius: 10px;
+            color: white;
+            background-color: black;
+        }
+
+        .newb5-bg{
+            height: 50%;
+            width: 100%;
+            background-color: rgb(94, 54, 54);
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        .newb5-bg button{
+            margin: 10px 10px;
+            border-radius: 10px;
+            background-color: rgb(190, 230, 206);
+        }
+        .newb5-bg p{
+            margin-left: 10px;
+            color: white;
+        }
+        .newb5-ctn{
+            height: 50%;
+            width: 100%;
+            background-color: white;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+        .p1{
+            margin: 0px;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+        .p2{
+            margin: 0px;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-left: 10px;
+            color: #73809d;
+        }
+        .p3{
+            margin: 0px;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-left: 10px;
+            color: #ce8507;
+        }
+        .newb5-btn1{
+            margin-top: 12px;
+            margin-left: 10px;
+            border-radius: 10px;
+            color: #16397a;
+            background-color: #c0cce2;
+        }
+        .newb5-btn2{
+            margin-top: 12px;
+            margin-left: 20px;
+            border-radius: 10px;
+            color: white;
+            background-color: black;
+        }
+
+        .newb6-bg{
+            height: 50%;
+            width: 100%;
+            background-color: rgb(31, 90, 49);
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        .newb6-bg button{
+            margin: 10px 10px;
+            border-radius: 10px;
+            background-color: rgb(255, 174, 0);
+        }
+        .newb6-bg p{
+            margin-left: 10px;
+            color: white;
+        }
+        .newb6-ctn{
+            height: 50%;
+            width: 100%;
+            background-color: white;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+        .p1{
+            margin: 0px;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+        .p2{
+            margin: 0px;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-left: 10px;
+            color: #73809d;
+        }
+        .p3{
+            margin: 0px;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-left: 10px;
+            color: #ce8507;
+        }
+        .newb6-btn1{
+            margin-top: 12px;
+            margin-left: 10px;
+            border-radius: 10px;
+            color: #16397a;
+            background-color: #c0cce2;
+        }
+        .newb6-btn2{
+            margin-top: 12px;
+            margin-left: 20px;
+            border-radius: 10px;
+            color: white;
+            background-color: black;
+        }
+        footer{
+            height: 60px;
+            width: 100%;
+            background-color: #0f1f3d;
+            text-align: center;
+            color: #73809d;
+        }
+        footer p{
+            margin: 0px;
+            padding: 20px 0px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="main-body">
+        <div class="nav">
+            <div class="logo"><h2>Open</h2><h2 id="logoh2">Shelf</h2></div>
+            <div class="menu">
+                <ul>
+                    <li>Library</li>
+                    <li>My Books</li>
+                    <li>Favourites</li>
+                    <li>About</li>
+                </ul>
+            </div>
+        </div>
+        <div class="search-bg">
+            <div class="srh-ctn"><h2>Find Your Next</h2><h2 id="srh-h2">Great Read</h2></div>
+            <div class="search">
+                <form>
+                    <input type="search" id="input" placeholder="Search by a title, author, or genre..">
+                    <button type="button" class="srh-btn">Search</button>
+                </form>
+            </div>
+        </div>
+        <div class="container">
+            <div class="ctn-btns">
+            <button id="GENRE">GENRE</button>
+            <button>All</button>
+            <button>Fiction</button>
+            <button>Science</button>
+            <button>History</button>
+            <button>Technology</button>
+            <button>Philosopy</button>
+            <button>Biography</button>
+            </div>
+            <div class="ctn1"><h3>Featured Books</h3><p>Showing 6 of 120 books</p></div>
+            <div class="featured-box">
+                <div class="featuredb1">
+                    <div class="featuredb1-bg">
+                        <button>Popular</button>
+                        <p>The Pragmatic Programmer</p>
+                    </div>
+                    <div class="featuredb1-ctn">
+                        <p class="p1">The Pragmatic Programmer</p>
+                        <p class="p2">Andrew Hunt & David</p>
+                        <p class="p3">***** 4.9</p>
+                        <button class="featuredb1-btn1">Tecnology</button>
+                        <button class="featuredb1-btn2">Read Now</button>
+                    </div>
+                </div>
+
+                <div class="featuredb2">
+                    <div class="featuredb2-bg">
+                        <button>Free</button>
+                        <p>The Pragmatic Programmer</p>
+                    </div>
+                    <div class="featuredb2-ctn">
+                        <p class="p1">The Pragmatic Programmer</p>
+                        <p class="p2">Andrew Hunt & David</p>
+                        <p class="p3">***** 4.9</p>
+                        <button class="featuredb2-btn1">Tecnology</button>
+                        <button class="featuredb2-btn2">Read Now</button>
+                    </div>
+                </div>
+
+                <div class="featuredb3">
+                    <div class="featuredb3-bg">
+                        <button>New</button>
+                        <p>The Pragmatic Programmer</p>
+                    </div>
+                    <div class="featuredb3-ctn">
+                        <p class="p1">The Pragmatic Programmer</p>
+                        <p class="p2">Andrew Hunt & David</p>
+                        <p class="p3">***** 4.9</p>
+                        <button class="featuredb3-btn1">Tecnology</button>
+                        <button class="featuredb1-btn2">Read Now</button>
+                    </div>
+                </div>
+
+                <div class="featuredb4">
+                    <div class="featuredb4-bg">
+                        <button>Popular</button>
+                        <p>The Pragmatic Programmer</p>
+                    </div>
+                    <div class="featuredb4-ctn">
+                        <p class="p1">The Pragmatic Programmer</p>
+                        <p class="p2">Andrew Hunt & David</p>
+                        <p class="p3">***** 4.9</p>
+                        <button class="featuredb4-btn1">Tecnology</button>
+                        <button class="featuredb4-btn2">Read Now</button>
+                    </div>
+                </div>
+
+                <div class="featuredb5">
+                    <div class="featuredb5-bg">
+                        <button>Free</button>
+                        <p>The Pragmatic Programmer</p>
+                    </div>
+                    <div class="featuredb5-ctn">
+                        <p class="p1">The Pragmatic Programmer</p>
+                        <p class="p2">Andrew Hunt & David</p>
+                        <p class="p3">***** 4.9</p>
+                        <button class="featuredb5-btn1">Tecnology</button>
+                        <button class="featuredb5-btn2">Read Now</button>
+                    </div>
+                </div>
+
+                <div class="featuredb6">
+                    <div class="featuredb6-bg">
+                        <button>New</button>
+                        <p>The Pragmatic Programmer</p>
+                    </div>
+                    <div class="featuredb6-ctn">
+                        <p class="p1">The Pragmatic Programmer</p>
+                        <p class="p2">Andrew Hunt & David</p>
+                        <p class="p3">***** 4.9</p>
+                        <button class="featuredb6-btn1">Tecnology</button>
+                        <button class="featuredb6-btn2">Read Now</button>
+                    </div>
+                </div>
+
+            </div>
+            <hr>
+        <div class="ctn1"><h3>New Arrivals</h3><p>Added first week</p></div>
+            <div class="new-box">
+                <div class="newb1">
+                    <div class="featuredb1-bg">
+                        <button>Popular</button>
+                        <p>The Pragmatic Programmer</p>
+                    </div>
+                    <div class="newb1-ctn">
+                        <p class="p1">The Pragmatic Programmer</p>
+                        <p class="p2">Andrew Hunt & David</p>
+                        <p class="p3">***** 4.9</p>
+                        <button class="newb1-btn1">Tecnology</button>
+                        <button class="newb1-btn2">Read Now</button>
+                    </div>
+                </div>
+
+                <div class="newb2">
+                    <div class="newb2-bg">
+                        <button>Free</button>
+                        <p>The Pragmatic Programmer</p>
+                    </div>
+                    <div class="newb2-ctn">
+                        <p class="p1">The Pragmatic Programmer</p>
+                        <p class="p2">Andrew Hunt & David</p>
+                        <p class="p3">***** 4.9</p>
+                        <button class="newb2-btn1">Tecnology</button>
+                        <button class="newb2-btn2">Read Now</button>
+                    </div>
+                </div>
+
+                <div class="newb3">
+                    <div class="newb3-bg">
+                        <button>New</button>
+                        <p>The Pragmatic Programmer</p>
+                    </div>
+                    <div class="newb3-ctn">
+                        <p class="p1">The Pragmatic Programmer</p>
+                        <p class="p2">Andrew Hunt & David</p>
+                        <p class="p3">***** 4.9</p>
+                        <button class="newb3-btn1">Tecnology</button>
+                        <button class="newb1-btn2">Read Now</button>
+                    </div>
+                </div>
+
+                <div class="newb4">
+                    <div class="newb4-bg">
+                        <button>Popular</button>
+                        <p>The Pragmatic Programmer</p>
+                    </div>
+                    <div class="newb4-ctn">
+                        <p class="p1">The Pragmatic Programmer</p>
+                        <p class="p2">Andrew Hunt & David</p>
+                        <p class="p3">***** 4.9</p>
+                        <button class="newb4-btn1">Tecnology</button>
+                        <button class="newb4-btn2">Read Now</button>
+                    </div>
+                </div>
+
+                <div class="newb5">
+                    <div class="newb5-bg">
+                        <button>Free</button>
+                        <p>The Pragmatic Programmer</p>
+                    </div>
+                    <div class="newb5-ctn">
+                        <p class="p1">The Pragmatic Programmer</p>
+                        <p class="p2">Andrew Hunt & David</p>
+                        <p class="p3">***** 4.9</p>
+                        <button class="newb5-btn1">Tecnology</button>
+                        <button class="newb5-btn2">Read Now</button>
+                    </div>
+                </div>
+
+                <div class="newb6">
+                    <div class="newb6-bg">
+                        <button>New</button>
+                        <p>The Pragmatic Programmer</p>
+                    </div>
+                    <div class="newb6-ctn">
+                        <p class="p1">The Pragmatic Programmer</p>
+                        <p class="p2">Andrew Hunt & David</p>
+                        <p class="p3">***** 4.9</p>
+                        <button class="newb6-btn1">Tecnology</button>
+                        <button class="newb6-btn2">Read Now</button>
+                    </div>
+                </div>
+
+            </div>    
+        </div>
+        <footer>
+            <p>&copy; 2026 Online library. All Rights Reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>
